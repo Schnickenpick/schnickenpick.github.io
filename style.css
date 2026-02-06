@@ -1,0 +1,147 @@
+body {
+    background-color: #1b1e23;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.case-container {
+    text-align: center;
+    background: #25282e;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 350px;
+}
+
+#display-area {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #444;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+#item-img {
+    width: 200px;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+}
+
+.hidden { display: none; }
+
+button {
+    background-color: #5e913c;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+/* Viewport and Ribbon */
+.case-viewport {
+    width: 100%;
+    height: 160px;
+    background: #111;
+    position: relative;
+    overflow: hidden; /* Hides everything outside the box */
+    border: 2px solid #444;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.selector-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #ffcc00;
+    z-index: 10;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+.ribbon {
+    display: flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    transition: transform 5s cubic-bezier(0.15, 0, 0.05, 1); /* This creates the "slow down" effect */
+}
+
+/* Individual Item in the Ribbon */
+.ribbon-item {
+    min-width: 140px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #222;
+    background: linear-gradient(0deg, #1a1a1a 0%, #333 100%);
+}
+
+
+/* Result Card Styles (Keep your previous rarity colors, but add this) */
+#item-card {
+    padding: 15px;
+    margin-top: 10px;
+    background: #2a2d33;
+    border-radius: 8px;
+}
+
+.ribbon-item img {
+    width: 110px; /* Slightly smaller for better fit */
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+/* Add a glowing effect to the gold items */
+.ribbon-item.gold {
+    background: radial-gradient(circle, #caab0522 0%, #1a1a1a 100%);
+    box-shadow: inset 0 0 15px #caab05;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#god-mode-btn {
+    background-color: #333;
+    font-size: 0.8rem;
+    padding: 8px;
+    border: 1px solid #444;
+}
+
+/* When God Mode is ON */
+#god-mode-btn.god-on {
+    background: linear-gradient(90deg, #caab05, #f8e473);
+    color: black;
+    border: none;
+    box-shadow: 0 0 15px #caab05;
+    text-shadow: 0 0 2px rgba(255,255,255,0.5);
+}
+
+button:hover { background-color: #76b04a; }
+
+/* Rarity Colors */
+.mil-spec { color: #4b69ff; border-bottom: 5px solid #4b69ff; }
+.restricted { color: #8847ff; border-bottom: 5px solid #8847ff; }
+.classified { color: #d32ee6; border-bottom: 5px solid #d32ee6; }
+.covert { color: #eb4b4b; border-bottom: 5px solid #eb4b4b; }
+.gold { color: #caab05; border-bottom: 5px solid #caab05; }
